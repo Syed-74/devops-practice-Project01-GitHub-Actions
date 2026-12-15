@@ -70,18 +70,8 @@ app.use("/graphql", graphqlHTTP({
 })
 );
 
-app.get("/", (req, res) => {
-    res.json({
-        status: "Server is running",
-        endpoints: {
-            rest: "/rest/getAllUsers",
-            graphql: "/graphql",
-        },
-    });
-});
-
-app.get("/rest/getAllUsers", (req, res) => {
-    res.send(userData)
+app.get(["/", "/rest/getAllUsers"], (req, res) => {
+    res.send(userData);
 });
 
 app.listen(PORT, () => {
